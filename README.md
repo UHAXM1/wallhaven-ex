@@ -43,9 +43,37 @@ Licensed under **GPL-2.0-or-later**.
 
 ## Installation
 
-1. Copy or place the `org.uhax.wallhaven` folder into your local Plasma wallpapers directory:
+### Option 1: Helper Script (Recommended)
+
+Clone the repository and run the bundled `install.sh` helper script:
+
+```bash
+git clone https://github.com/UHAXM1/wallhaven-ex.git
+cd wallhaven-ex
+./install.sh
+```
+
+The script automatically:
+- Installs (or updates) the plugin into `~/.local/share/plasma/wallpapers/org.uhax.wallhaven`
+- Marks `tools/wallhaven-dbus.py` as executable
+- Generates and installs `~/.config/systemd/user/wallhaven-dbus.service`
+- Reloads systemd, enables/starts `wallhaven-dbus.service`, and restarts Plasma Shell
+
+Optional flags:
+- `./install.sh --no-restart` — install/update without restarting Plasma Shell
+- `./install.sh --uninstall` — stop/disable the D-Bus service and remove the installed plugin
+
+Then right-click the desktop → **Configure Desktop and Wallpaper** → set **Wallpaper type** to **Wallhaven Ex** → click **Apply**.
+
+---
+
+### Option 2: Manual Installation (Fallback)
+
+If you prefer to install manually (or your system does not use `systemd` user services):
+
+1. Copy or place the repository folder into your local Plasma wallpapers directory as `org.uhax.wallhaven`:
    ```bash
-   ~/.local/share/plasma/wallpapers/org.uhax.wallhaven
+   git clone https://github.com/UHAXM1/wallhaven-ex.git ~/.local/share/plasma/wallpapers/org.uhax.wallhaven
    ```
 2. Set up the background D-Bus service (see below).
 3. Restart Plasma Shell so it picks up the plugin and config schema:
@@ -55,9 +83,7 @@ Licensed under **GPL-2.0-or-later**.
    *(If your session does not use systemd for Plasma, run `kquitapp6 plasmashell && kstart plasmashell`.)*
 4. Right-click the desktop → **Configure Desktop and Wallpaper** → set **Wallpaper type** to **Wallhaven Ex** → click **Apply**.
 
----
-
-## Setting Up the Background D-Bus Service (`wallhaven-dbus.service`)
+#### Manual Background D-Bus Service Setup (`wallhaven-dbus.service`)
 
 Because Plasma QML wallpaper items cannot directly access arbitrary files, KWallet, lock-screen settings, or external tools, the plugin relies on the bundled Python session D-Bus helper (`tools/wallhaven-dbus.py`, bus name `org.robertsm.Wallhaven`).
 
