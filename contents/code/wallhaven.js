@@ -840,6 +840,10 @@ var EXPORTABLE_SETTINGS_KEYS = [
     "LocalFolderMaxDepth", "LocalFolderExclude", "LocalPlaylistsJson",
     "OfflineTagQuery", "DiskCacheMaxMb", "CacheWarmCount", "NotifyWithActions",
     "SavedSearchesJson",
+    "ContextMenuReload", "ContextMenuNext", "ContextMenuPrevious", "ContextMenuPauseResume",
+    "ContextMenuSimilar", "ContextMenuWallpaperInfo", "ContextMenuCopyId", "ContextMenuCopyTags",
+    "ContextMenuCopyUrl", "ContextMenuFavorite", "ContextMenuBlock", "ContextMenuOpenInBrowser",
+    "ContextMenuSave",
 ];
 
 // Fields captured when saving/applying search presets or sync-group profiles.

@@ -24,11 +24,15 @@ Window {
     height: Math.max(240, Math.min(detailsLabel.implicitHeight + 130, 560))
     color: Kirigami.Theme.backgroundColor
 
+    function present() {
+        show();
+        raise();
+        requestActivate();
+    }
+
     onOpenChanged: {
         if (open) {
-            show();
-            raise();
-            requestActivate();
+            present();
         } else {
             hide();
         }

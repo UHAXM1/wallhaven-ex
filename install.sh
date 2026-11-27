@@ -136,9 +136,12 @@ fi
 chmod +x "$HELPER_SCRIPT"
 
 mkdir -p "$SYSTEMD_USER_DIR"
+shopt -u patsub_replacement 2>/dev/null || true
 if [[ -f "$SERVICE_TEMPLATE" ]]; then
-    tr -d '\r' < "$SERVICE_TEMPLATE" \
-        | sed "s|@INSTALL_DIR@|$INSTALL_DIR|g" > "$SERVICE_FILE"
+    service_content="$(tr -d '\r' < "$SERVICE_TEMPLATE")"
+    service_content="${service_content//@INSTALL_DIR@\/tools\/wallhaven-dbus.py/\"$HELPER_SCRIPT\"}"
+    service_content="${service_content//@INSTALL_DIR@/$INSTALL_DIR}"
+    printf '%s\n' "$service_content" > "$SERVICE_FILE"
 else
     cat > "$SERVICE_FILE" <<EOF
 [Unit]
@@ -149,7 +152,7 @@ Wants=dbus.socket
 [Service]
 Type=dbus
 BusName=org.robertsm.Wallhaven
-ExecStart=/usr/bin/python3 $HELPER_SCRIPT
+ExecStart=/usr/bin/python3 "$HELPER_SCRIPT"
 Restart=on-failure
 Environment=WALLHAVEN_SYNC_GROUP=default
 

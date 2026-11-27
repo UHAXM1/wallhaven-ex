@@ -1050,7 +1050,7 @@ def list_image_files_under(folder: str, options_json: str = "") -> str:
     raw = os.path.expanduser(str(folder or "").strip())
     if not raw:
         return "[]"
-    home = os.path.expanduser("~")
+    home = os.path.realpath(os.path.expanduser("~"))
     target = os.path.realpath(raw)
     if not (target == home or target.startswith(home + os.sep)):
         raise dbus.exceptions.DBusException(
@@ -1121,7 +1121,7 @@ class WallhavenControl(dbus.service.Object):
 
     @dbus.service.method(INTERFACE, out_signature="s")
     def GetPluginVersion(self) -> str:
-        return "3.7.1"
+        return "4.0"
 
     @dbus.service.method(INTERFACE, out_signature="s")
     def ListMonitorStatuses(self) -> str:
@@ -1614,10 +1614,6 @@ def main() -> int:
         "pin", "unpin", "copyid", "copyurl", "warm", "prune", "endtrip", "undo", "clearkey", "testkey",
         "info", "cancelwarm", "outageoffline", "resumeonline", "copysearch",
     }
-    if len(sys.argv) > 1 and sys.argv[1] in cli_cmds:
-        write_command_fanout(sys.argv[1], group)
-        print(f"Sent '{sys.argv[1]}' via control bus")
-        return 0
     if len(sys.argv) > 2 and sys.argv[1] == "search":
         write_command("search", group, " ".join(sys.argv[2:]))
         print("Sent search via control bus")
@@ -1630,6 +1626,10 @@ def main() -> int:
         "history", "applysearch", "savesearch", "purity", "trip", "warm", "copysearch",
     }:
         write_command(sys.argv[1], group, " ".join(sys.argv[2:]))
+        print(f"Sent '{sys.argv[1]}' via control bus")
+        return 0
+    if len(sys.argv) > 1 and sys.argv[1] in cli_cmds:
+        write_command_fanout(sys.argv[1], group)
         print(f"Sent '{sys.argv[1]}' via control bus")
         return 0
     if len(sys.argv) > 1:

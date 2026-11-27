@@ -230,6 +230,7 @@ ColumnLayout {
         "details", "collection", "url", "simple", "advanced", "local", "folder", "motion",
         "accessibility", "scrub", "schema", "depth", "exclude", "day", "night", "gallery",
         "compact", "pin", "unpin", "playlist", "tag", "desktop", "profile", "filter", "context", "menu",
+        "reload", "next", "previous", "pause", "resume", "copy", "save", "browser",
     ]
 
     function rowVisible(keywords) {
@@ -2697,7 +2698,7 @@ ColumnLayout {
                     Kirigami.FormData.label: i18n("Pause:")
                     visible: rowVisible(["pause"])
                     text: i18n("Pause automatic slideshow")
-                    enabled: intervalSpin.value > 0
+                    enabled: intervalSpin.value > 0 || dayIntervalSpin.value > 0 || nightIntervalSpin.value > 0
                 }
 
                 QtControls2.Label {

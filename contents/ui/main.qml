@@ -29,7 +29,7 @@ WallpaperItem {
         ns = Wallhaven.sanitizeCacheNamespace(cfg && cfg.CacheNamespace);
         return ns || "default";
     }
-    readonly property string previewCacheFile: StandardPaths.writableLocation(StandardPaths.CacheLocation)
+    readonly property string previewCacheFile: diskCacheDir
         + "/wallhaven-preview-" + diskCacheNamespace + ".png"
     readonly property string diskCacheDir: {
         var p = String(StandardPaths.writableLocation(StandardPaths.CacheLocation) || "");
@@ -429,7 +429,7 @@ WallpaperItem {
         text: i18n("Copy Tags")
         icon.name: "tag"
         visible: !!cfg.ContextMenuCopyTags
-        enabled: root._currentTags !== ""
+        enabled: root._currentTags !== "" || (root.currentWallpaperId !== "" && root.currentWallpaperId !== "wallpaper")
         onTriggered: root.copyCurrentTags()
     }
 
@@ -1479,6 +1479,7 @@ WallpaperItem {
             root.wallpaperDetailsText = details;
         }
         root.wallpaperDetailsOpen = true;
+        detailsSheet.present();
         root.sendSystemNotification(i18n("Wallpaper info"), details, false);
     }
 
@@ -1767,7 +1768,7 @@ WallpaperItem {
             _pausedByRules = false;
             root.configuration.SlideshowPaused = false;
             scheduleConfigWrite();
-            if (cfg.RandomInterval > 0) {
+            if (root.slideshowActive()) {
                 restartIntervalTimer();
             }
             engine.showStatus(i18n("Slideshow resumed (power/activity rules cleared)."), "info");
@@ -1896,7 +1897,7 @@ WallpaperItem {
             _nextSlideshowAt = 0;
             engine.showStatus(i18n("Slideshow paused."), "info");
         } else {
-            if (cfg.RandomInterval > 0) {
+            if (root.slideshowActive()) {
                 restartIntervalTimer();
             }
             engine.showStatus(i18n("Slideshow resumed."), "info");
@@ -2128,11 +2129,11 @@ WallpaperItem {
             engine.showStatus(i18n("No wallpaper available to save."), "warn");
             return;
         }
-        var pictures = StandardPaths.writableLocation(StandardPaths.PicturesLocation);
+        var pictures = Wallhaven.urlToLocalPath(StandardPaths.writableLocation(StandardPaths.PicturesLocation));
         if (!pictures) {
-            pictures = StandardPaths.writableLocation(StandardPaths.HomeLocation);
+            pictures = Wallhaven.urlToLocalPath(StandardPaths.writableLocation(StandardPaths.HomeLocation));
         }
-        var folderUrl = "file://" + pictures;
+        var folderUrl = Wallhaven.localPathToUrl(pictures);
         var fileName = "wallhaven-" + currentWallpaperId + ".png";
         saveDialog.currentFolder = folderUrl;
         saveDialog.selectedFile = folderUrl + "/" + fileName;
@@ -2208,7 +2209,7 @@ WallpaperItem {
                 return;
             }
             if (result.saveToFile(previewCacheFile)) {
-                root.configuration.PreviewImage = Qt.resolvedUrl(previewCacheFile).toString();
+                root.configuration.PreviewImage = Wallhaven.localPathToUrl(previewCacheFile);
                 scheduleConfigWrite();
             }
         }, Qt.size(captureW, captureH));
