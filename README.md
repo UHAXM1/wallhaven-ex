@@ -24,9 +24,18 @@ Licensed under **GPL-2.0-or-later**.
   - Converted the Wallpaper Info popup from an inline wallpaper-layer overlay (which sat behind Plasma's desktop containment and could not receive clicks) into a real top-level `Window` (`Qt.Dialog`).
   - Fixed the **Close** button, titlebar close button, and `Esc` shortcut so the dialog closes reliably and can be reopened cleanly.
   - Replaced the static text label with a read-only `TextArea` so wallpaper details (ID, resolution, tags, URL, etc.) can be highlighted and copied with the mouse, `Ctrl+C`, or right-click.
-  - Populated fallback details text when full metadata hasn't loaded yet and removed the stuck non-auto-hiding desktop status banner.
+  - Populated fallback details text when full metadata hasn't loaded yet, removed the stuck non-auto-hiding desktop status banner, and ensured clicking **Wallpaper Info** raises/activates the window if it is already open.
 - **Settings Panel Tab Scrolling & Padding Fix (`config.qml`)**
   - Added bottom scroll padding across all 7 settings tabs (`Wallpapers`, `Filters`, `Slideshow`, `Desktop`, `Storage`, `Maintenance`, `Context Menu`) and fixed outer container sizing so options near the bottom of each tab are no longer hidden behind Plasma's Apply button bar.
+- **Helper Installer (`install.sh`)**
+  - Added an `install.sh` helper script (with `--no-restart` and `--uninstall` options) to install the plugin, configure and start `wallhaven-dbus.service`, and restart Plasma Shell, with safe path quoting for custom `$XDG_DATA_HOME` paths.
+- **Additional Bug Fixes**
+  - **Qt 6 `StandardPaths` URL handling (`main.qml`)**: Fixed malformed `file://file:///` URLs in the Save Wallpaper dialog and local fallback preview capture (`previewCacheFile`).
+  - **Attribution auto-hide (`AttributionBanner.qml`)**: Fixed `AttributionAutoHideSec` permanently hiding the attribution overlay after the first wallpaper by replacing imperative `visible = false` with an `autoHidden` state property that resets on each new wallpaper.
+  - **On-demand `Copy Tags` (`main.qml`)**: Enabled the `Copy Tags` context menu action whenever a wallpaper is loaded so tags can be fetched on demand even with attribution off and no API key.
+  - **Day/Night-only slideshow pause (`main.qml`, `config.qml`)**: Fixed the Pause checkbox and resume logic so slideshows using only Day/Night intervals (with base interval `0`) can be paused and resumed properly.
+  - **Settings export/import & search filter (`wallhaven.js`, `config.qml`)**: Added all 13 `ContextMenu*` keys to `EXPORTABLE_SETTINGS_KEYS` and added matching keywords to the settings filter bar.
+  - **D-Bus helper fixes (`tools/wallhaven-dbus.py`)**: Fixed CLI argument parsing for `warm <count>` and `copysearch <query>`, fixed local folder browsing on symlinked `$HOME` directories (e.g., `/home` → `/var/home`), and synced `GetPluginVersion()` to `4.0`.
 
 ---
 
