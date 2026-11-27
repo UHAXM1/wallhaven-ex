@@ -1,0 +1,70 @@
+# Maintainer: Wallhaven Plasma Port
+pkgname=wallhaven-plasma
+pkgver=3.7.1
+pkgrel=1
+pkgdesc="Wallhaven.cc wallpaper plugin for KDE Plasma 6"
+arch=('any')
+url="https://github.com/doodersrage/wallhaven-plasma-6-plugin"
+license=('GPL-2.0-or-later')
+# plasma-workspace provides the D-Bus QML module (needs >= 6.2) and pulls in
+# libplasma, kirigami and knotifications. Node is only used by the test suite.
+depends=('plasma-workspace>=6.2' 'python-dbus' 'python-gobject' 'kglobalaccel' 'ki18n' 'kcoreaddons' 'qt6-base')
+optdepends=(
+    'kwallet: API key storage'
+    'qt6-tools: qdbus6 for wallhaven-ctl.sh'
+    'spectacle: screenshot capture helper'
+    'variety: wallpaper bridge'
+    'extra-cmake-modules: build global shortcuts from source'
+)
+makedepends=('gettext' 'cmake' 'extra-cmake-modules' 'kglobalaccel' 'ki18n' 'kcoreaddons' 'qt6-base')
+source=("wallhaven-plasma-${pkgver}.tar.xz::${url}/releases/download/v${pkgver}/wallhaven-plasma-${pkgver}.tar.xz")
+sha256sums=('SKIP')
+
+build() {
+    cd "${srcdir}/wallhaven-plasma-${pkgver}"
+    cmake -S tools/wallhaven-shortcuts -B build-shortcuts -DCMAKE_BUILD_TYPE=Release
+    cmake --build build-shortcuts
+}
+
+package() {
+    cd "${srcdir}/wallhaven-plasma-${pkgver}"
+    local wp="${pkgdir}/usr/share/plasma/wallpapers/org.robertsm.wallhaven"
+    install -dm755 "${wp}"
+    cp -r contents metadata.json "${wp}/"
+    [[ -f preview.jpg ]] && cp preview.jpg "${wp}/"
+    install -dm755 "${pkgdir}/usr/share/plasma/plasmoids/org.robertsm.wallhaven.control"
+    cp -r plasmoid/contents plasmoid/metadata.json "${pkgdir}/usr/share/plasma/plasmoids/org.robertsm.wallhaven.control/"
+    install -Dm644 krunner/org.robertsm.wallhaven.desktop \
+        "${pkgdir}/usr/share/krunner/dplugins/org.robertsm.wallhaven.desktop"
+    install -Dm644 metainfo/org.robertsm.wallhaven.metainfo.xml \
+        "${pkgdir}/usr/share/metainfo/org.robertsm.wallhaven.metainfo.xml"
+    install -Dm644 contents/notifications/org.robertsm.wallhaven.notifyrc \
+        "${pkgdir}/usr/share/knotifications6/org.robertsm.wallhaven.notifyrc"
+    install -dm755 "${pkgdir}/usr/share/wallhaven-plasma/tools"
+    cp -r tools/* "${pkgdir}/usr/share/wallhaven-plasma/tools/"
+    chmod +x "${pkgdir}/usr/share/wallhaven-plasma/tools/"*.sh "${pkgdir}/usr/share/wallhaven-plasma/tools/"*.py 2>/dev/null || true
+    if compgen -G "contents/locale/*/LC_MESSAGES/*.mo" >/dev/null; then
+        for mo in contents/locale/*/LC_MESSAGES/*.mo; do
+            locale="$(echo "${mo}" | sed -n 's|.*/locale/\([^/]*\)/.*|\1|p')"
+            install -Dm644 "${mo}" "${pkgdir}/usr/share/locale/${locale}/LC_MESSAGES/org.robertsm.wallhaven.mo"
+        done
+    fi
+    install -Dm644 packaging/wallhaven-dbus.service \
+        "${pkgdir}/usr/lib/systemd/user/wallhaven-dbus.service"
+    install -Dm644 share/org.robertsm.Wallhaven.service.in \
+        "${pkgdir}/usr/share/dbus-1/services/org.robertsm.Wallhaven.service"
+    sed -i "s|@INSTALL_DIR@|/usr/share/wallhaven-plasma|g" \
+        "${pkgdir}/usr/share/dbus-1/services/org.robertsm.Wallhaven.service"
+    install -Dm644 share/wallhaven-preset.desktop.in \
+        "${pkgdir}/usr/share/applications/wallhaven-preset.desktop"
+    sed -i "s|/home/USER/.local/share/wallhaven-plasma/tools|/usr/share/wallhaven-plasma/tools|g" \
+        "${pkgdir}/usr/share/applications/wallhaven-preset.desktop"
+    install -Dm755 build-shortcuts/wallhaven-shortcuts "${pkgdir}/usr/bin/wallhaven-shortcuts"
+    install -Dm644 share/wallhaven-shortcuts.desktop.in \
+        "${pkgdir}/etc/xdg/autostart/wallhaven-shortcuts.desktop"
+    sed -i "s|@INSTALL_DIR@/bin/wallhaven-shortcuts|/usr/bin/wallhaven-shortcuts|g" \
+        "${pkgdir}/etc/xdg/autostart/wallhaven-shortcuts.desktop"
+    # Also under applications/ so the desktop portal can resolve the app id.
+    install -Dm644 "${pkgdir}/etc/xdg/autostart/wallhaven-shortcuts.desktop" \
+        "${pkgdir}/usr/share/applications/wallhaven-shortcuts.desktop"
+}

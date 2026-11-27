@@ -1,0 +1,13 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Local workspace agent rules
+GEMINI.md
+
+# OS / editor artifacts
+.directory
+.DS_Store
+*~
+*.bak
+*.swp

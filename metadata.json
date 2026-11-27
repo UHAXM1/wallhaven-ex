@@ -1,0 +1,24 @@
+{
+    "KPackageStructure": "Plasma/Wallpaper",
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "UHAX"
+            },
+            {
+                "Name": "Robert McDowell (Original Author)"
+            }
+        ],
+        "Category": "Multimedia",
+        "Description": "Random and search-based wallpapers from wallhaven.cc with slideshow, filters, effects, and customizable context menu (ported by UHAX from Robert McDowell's unofficial client).",
+        "Icon": "preferences-desktop-wallpaper",
+        "Id": "org.uhax.wallhaven",
+        "License": "GPL-2.0-or-later",
+        "Name": "Wallhaven Ex",
+        "Version": "4.0",
+        "Website": "https://github.com/UHAXM1/wallhaven-ex"
+    },
+    "Keywords": "wallhaven,wallpaper,slideshow,anime",
+    "X-KDE-ParentApp": "org.kde.plasmashell",
+    "X-Plasma-API-Minimum-Version": "6.2"
+}

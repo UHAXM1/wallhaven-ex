@@ -1,0 +1,54 @@
+# Maintainer: Wallhaven Plasma Port
+pkgname=wallhaven-plasma-git
+pkgver=3.7.1.r0
+pkgrel=1
+pkgdesc="Wallhaven.cc wallpaper plugin for KDE Plasma 6"
+arch=('any')
+url="https://github.com/doodersrage/wallhaven-plasma-6-plugin"
+license=('GPL-2.0-or-later')
+# plasma-workspace provides the D-Bus QML module (needs >= 6.2) and pulls in
+# libplasma, kirigami and knotifications. Node is only used by the test suite.
+depends=('plasma-workspace>=6.2' 'python-dbus' 'python-gobject')
+optdepends=(
+    'kwallet: API key storage'
+    'qt6-tools: qdbus6 for wallhaven-ctl.sh'
+    'spectacle: screenshot capture helper'
+    'variety: wallpaper bridge'
+)
+makedepends=('git' 'gettext')
+source=("git+${url}.git")
+sha256sums=('SKIP')
+
+package() {
+    cd "${srcdir}/wallhaven-plasma-6-plugin"
+    local wp="${pkgdir}/usr/share/plasma/wallpapers/org.robertsm.wallhaven"
+    install -dm755 "${wp}"
+    cp -r contents metadata.json "${wp}/"
+    install -dm755 "${pkgdir}/usr/share/plasma/plasmoids/org.robertsm.wallhaven.control"
+    cp -r plasmoid/contents plasmoid/metadata.json "${pkgdir}/usr/share/plasma/plasmoids/org.robertsm.wallhaven.control/"
+    install -Dm644 krunner/org.robertsm.wallhaven.desktop \
+        "${pkgdir}/usr/share/krunner/dplugins/org.robertsm.wallhaven.desktop"
+    install -Dm644 metainfo/org.robertsm.wallhaven.metainfo.xml \
+        "${pkgdir}/usr/share/metainfo/org.robertsm.wallhaven.metainfo.xml"
+    install -Dm644 contents/notifications/org.robertsm.wallhaven.notifyrc \
+        "${pkgdir}/usr/share/knotifications6/org.robertsm.wallhaven.notifyrc"
+    install -dm755 "${pkgdir}/usr/share/wallhaven-plasma/tools"
+    cp -r tools/* "${pkgdir}/usr/share/wallhaven-plasma/tools/"
+    chmod +x "${pkgdir}/usr/share/wallhaven-plasma/tools/"*.sh "${pkgdir}/usr/share/wallhaven-plasma/tools/"*.py 2>/dev/null || true
+    if compgen -G "contents/locale/*/LC_MESSAGES/*.mo" >/dev/null; then
+        for mo in contents/locale/*/LC_MESSAGES/*.mo; do
+            locale="$(echo "${mo}" | sed -n 's|.*/locale/\([^/]*\)/.*|\1|p')"
+            install -Dm644 "${mo}" "${pkgdir}/usr/share/locale/${locale}/LC_MESSAGES/org.robertsm.wallhaven.mo"
+        done
+    fi
+    install -Dm644 packaging/wallhaven-dbus.service \
+        "${pkgdir}/usr/lib/systemd/user/wallhaven-dbus.service"
+    install -Dm644 share/org.robertsm.Wallhaven.service.in \
+        "${pkgdir}/usr/share/dbus-1/services/org.robertsm.Wallhaven.service"
+    sed -i "s|@INSTALL_DIR@|/usr/share/wallhaven-plasma|g" \
+        "${pkgdir}/usr/share/dbus-1/services/org.robertsm.Wallhaven.service"
+    install -Dm644 share/wallhaven-preset.desktop.in \
+        "${pkgdir}/usr/share/applications/wallhaven-preset.desktop"
+    sed -i "s|/home/USER/.local/share/wallhaven-plasma/tools|/usr/share/wallhaven-plasma/tools|g" \
+        "${pkgdir}/usr/share/applications/wallhaven-preset.desktop"
+}

@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component type="addon">
+  <id>org.robertsm.wallhaven</id>
+  <extends>org.kde.plasmashell</extends>
+  <name>Wallhaven</name>
+  <summary>Wallhaven.cc wallpapers for KDE Plasma 6</summary>
+  <description>
+    <p>
+      Fetch random and search-based wallpapers from Wallhaven.cc with slideshow controls,
+      collections, favorites, filters, crossfade, Ken Burns, disk cache, and desktop actions.
+    </p>
+    <p>Requires network access to wallhaven.cc. An optional API key unlocks NSFW content and favorites.</p>
+    <p>This is an unofficial client and is not affiliated with wallhaven.cc.</p>
+  </description>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-2.0-or-later</project_license>
+  <developer_name>Robert McDowell</developer_name>
+  <url type="homepage">https://github.com/doodersrage/wallhaven-plasma-6-plugin</url>
+  <url type="bugtracker">https://github.com/doodersrage/wallhaven-plasma-6-plugin/issues</url>
+  <url type="vcs">https://github.com/doodersrage/wallhaven-plasma-6-plugin</url>
+  <url type="details">https://www.opendesktop.org/p/2368647/</url>
+  <launchable type="desktop-id">org.kde.plasmashell.desktop</launchable>
+  <screenshots>
+    <screenshot type="default">
+      <image>https://raw.githubusercontent.com/doodersrage/wallhaven-plasma-6-plugin/main/screenshots/desktop-wallpaper.png</image>
+      <caption>Wallhaven wallpaper on KDE Plasma 6</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/doodersrage/wallhaven-plasma-6-plugin/main/screenshots/settings-source.png</image>
+      <caption>Settings — source and preview</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/doodersrage/wallhaven-plasma-6-plugin/main/screenshots/settings-filters.png</image>
+      <caption>Settings — filters and tag blocklist</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/doodersrage/wallhaven-plasma-6-plugin/main/screenshots/plasmoid-control.png</image>
+      <caption>Wallhaven Control plasmoid with countdown</caption>
+    </screenshot>
+    <screenshot>
+      <image>https://raw.githubusercontent.com/doodersrage/wallhaven-plasma-6-plugin/main/screenshots/wallpaper-actions.png</image>
+      <caption>Desktop wallpaper actions menu</caption>
+    </screenshot>
+  </screenshots>
+    <releases>
+    <release version="3.7.1" date="2026-10-16">
+      <description>
+        <p>The Essentials settings page now shows the Ken Burns (slow pan/zoom) and parallax effects, so a moving wallpaper is easy to trace back to its setting.</p>
+      </description>
+    </release>
+    <release version="3.7.0" date="2026-10-01">
+      <description>
+        <p>The API key loaded from KWallet now stays in memory instead of being copied into the settings file. Settings changed in the dialog apply immediately. The wallpaper and panel widget react to D-Bus signals instead of polling, and the D-Bus helper no longer runs shell scripts.</p>
+      </description>
+    </release>
+    <release version="3.6.0" date="2026-09-27">
+      <description>
+        <p>Reorganize wallpaper settings into a short Essentials page and six task-based tabs (Wallpapers, Filters, Slideshow, Desktop, Storage, Maintenance), and complete all translations.</p>
+      </description>
+    </release>
+    <release version="3.5.6" date="2026-09-27">
+      <description>
+        <p>Fix the Control plasmoid, global shortcuts (now Meta+Ctrl+Alt), KRunner, KWallet API key storage, clipboard copy, and multi-monitor CLI/KRunner command routing.</p>
+      </description>
+    </release>
+    <release version="3.5.5" date="2026-09-11">
+      <description>
+        <p>Fix lock screen sync failures caused by D-Bus rejecting prune/ensure shell expansions.</p>
+      </description>
+    </release>
+    <release version="3.5.4" date="2026-09-09">
+      <description>
+        <p>Repair blank lock-screen pages by mirroring SyncLockScreen onto every greeter via a shared current.jpg fallback.</p>
+      </description>
+    </release>
+    <release version="3.5.3" date="2026-09-08">
+      <description>
+        <p>Reliability hardening: stop SyncAdvance echo storms, queue nav while busy, quiet API probe to clear non-429 soft-offline, require successful warm/original downloads, and lock-screen sync from the primary-winner screen only.</p>
+      </description>
+    </release>
+    <release version="3.5.2" date="2026-09-08">
+      <description>
+        <p>Blank-monitor and reliability hardening: hard-reload after sleep/unlock, heal error/empty/offline blank desktops, Ready-gated transitions, queued sync-advance, idempotent pause/resume, default nav fan-out, and honest lock-screen sync status.</p>
+      </description>
+    </release>
+    <release version="3.5.1" date="2026-09-06">
+      <description>
+        <p>Reliability hotfixes: stop rate-limit wallpaper storms, preserve variety on portrait/views sorting, make lock-screen sync reload reliably, and restore wallpapers after sleep or login.</p>
+      </description>
+    </release>
+    <release version="3.5.0" date="2026-09-06">
+      <description>
+        <p>Multi-monitor search trust UI and copy-to-other-screens, trip warm progress/cancel with cache fill percent, tighter search isolation for crossed sync groups, expanded locales, and control-bus regression harness.</p>
+      </description>
+    </release>
+    <release version="3.4.1" date="2026-09-04">
+      <description>
+        <p>Hotfix: stop notification floods from retries/filters; isolate per-screen sync groups so search no longer overwrites every monitor; keep next/pause fan-out.</p>
+      </description>
+    </release>
+    <release version="3.4.0" date="2026-09-04">
+      <description>
+        <p>Daily-driver update: API key auth UX, cache warm/prune/quota, trip mode, plasmoid search history and purity toggles, notification actions, and settings undo.</p>
+      </description>
+    </release>
+    <release version="3.3.1" date="2026-09-03">
+      <description>
+        <p>Hotfix: stop saving stringified D-Bus replies as the Wallhaven API key (which caused persistent 401 errors); scrub bad keys on startup.</p>
+      </description>
+    </release>
+    <release version="3.3.0" date="2026-09-03">
+      <description>
+        <p>Offline tag playlists and cache browser filters, multi-monitor plasmoid controls, desktop/offline one-click profiles, searchable preset gallery, and more translations.</p>
+      </description>
+    </release>
+    <release version="3.2.0" date="2026-09-02">
+      <description>
+        <p>Cache tags for smarter day/night offline picks, named local folder playlists, plasmoid settings shortcut and status tips, plus expanded DE/FR/ES/IT translations.</p>
+      </description>
+    </release>
+    <release version="3.1.0" date="2026-08-31">
+      <description>
+        <p>Compact plasmoid with search and cache pin, Simple-mode polish, local-folder depth/exclude/sort, day-aware smart offline, preset gallery tiles, and lock-screen sync status.</p>
+      </description>
+    </release>
+    <release version="3.0.1" date="2026-08-28">
+      <description>
+        <p>Hotfix: run config schema migration before KWallet API-key load; always scrub secrets from bug-report exports; CI asserts 3.0 config keys.</p>
+      </description>
+    </release>
+    <release version="3.0.0" date="2026-08-28">
+      <description>
+        <p>Major settings refresh: Simple/Advanced UI, config schema v3 migration, local folder browse mode, smart offline cache picks, reduced-motion accessibility, secret-scrubbing exports, typed D-Bus status helpers, and per-monitor plasmoid control.</p>
+      </description>
+    </release>
+    <release version="2.9.1" date="2026-08-27">
+      <description>
+        <p>Fix blank wallpaper settings panel caused by a duplicate visible property on the browse-mode control.</p>
+      </description>
+    </release>
+    <release version="2.9.0" date="2026-08-27">
+      <description>
+        <p>Settings filter hides non-matching rows; offline playlist browse mode; collection URL parse and name filter; wallpaper details sheet; API health and rate-limit visibility; KWallet save for API keys.</p>
+      </description>
+    </release>
+    <release version="2.8.0" date="2026-08-26">
+      <description>
+        <p>Distribution and polish: config-wiring audit treats typed cfg_* bindings as real, offline CI smoke, collections by username, HTTP/JSON preset import, laptop power-saving preset, longer seen-history with clear, wallpaper info action, per-screen sync-group helper, and bug-report file export.</p>
+      </description>
+    </release>
+    <release version="2.7.0" date="2026-08-25">
+      <description>
+        <p>Hardening and polish: CI config-wiring audit, preset browser with full snapshots, more-like-current browse mode, optional cache original download, idle slideshow pause, per-group sync profiles, panel blur strength, offline empty-cache notification, plasmoid tags and recent menu entry, and setup wizard status for D-Bus/upscaler/shortcuts.</p>
+      </description>
+    </release>
+    <release version="2.6.2" date="2026-08-23">
+      <description>
+        <p>Feature-wiring fixes: prefer sharper matches and weather-reactive search now reach the wallpaper picker and query builder; music-reactive pacing and screen-lock pause unwrap D-Bus replies correctly; settings JSON fields use Plasma cfg bindings; plasmoid history/status parse ReadTextFile replies reliably.</p>
+      </description>
+    </release>
+    <release version="2.6.1" date="2026-08-21">
+      <description>
+        <p>Settings panel now polls D-Bus itself and binds to a live wallpaper property, so the "service is not running" banner clears when wallhaven-dbus.service is actually up. Upscaler status is polled the same way and no longer stays on "Checking…". The wallpaper history gallery reads from the live wallpaper instead of a blank config snapshot. Disk cache slots roll again: the slot count is a ceiling, and the oldest unused unpinned wallpaper is aged out when a new one is cached.</p>
+      </description>
+    </release>
+    <release version="2.6.0" date="2026-08-21">
+      <description>
+        <p>Three opt-in image-quality features (resolution/aspect-aware selection, brightness/contrast/saturation filters, an external AI upscaler hook for low-res matches with a retroactive re-upscale option) plus six correctness fixes: system theme sync color format, "small" image quality ordering, overlapping transitions, pinned disk-cache slot eviction, D-Bus availability detection, and screen-lock-based slideshow pausing.</p>
+      </description>
+    </release>
+    <release version="2.5.0" date="2026-08-19">
+      <description>
+        <p>Fun release: swipe-to-rate on the panel widget, music- and weather-reactive slideshow, time-capsule scheduled searches, wider accent theme sync, and opt-in milestone/streak notifications.</p>
+      </description>
+    </release>
+    <release version="2.4.0" date="2026-08-18">
+      <description>
+        <p>Preset import and apply actually work, per-screen disk cache, working parallax pan, lock-screen sync via Plasma Image keys, and client-side category/purity filtering.</p>
+      </description>
+    </release>
+    <release version="2.3.0" date="2026-08-14">
+      <description>
+        <p>Italian i18n, shortcuts CMake fix, control and KDE Store docs, settings filter hint, PKGBUILD global shortcuts, and real desktop screenshot.</p>
+      </description>
+    </release>
+    <release version="2.2.0" date="2026-08-14">
+      <description>
+        <p>Spanish i18n, KGlobalAccel shortcuts, plasmoid v3 controls, Variety watch mode, settings D-Bus banner, Flatpak CI smoke, and CONTRIBUTING translator guide.</p>
+      </description>
+    </release>
+    <release version="2.1.0" date="2026-08-14">
+      <description>
+        <p>French i18n, unified translation pipeline, KDE Store screenshot gallery, plasmoid local cache thumbnails, D-Bus offline hints, packaging smoke CI, and automatic AUR publish on release tags.</p>
+      </description>
+    </release>
+    <release version="2.0.0" date="2026-08-14">
+      <description>
+        <p>Stable 2.0 milestone: complete Plasma 6 port with MPRIS, KRunner, D-Bus control, German i18n, Flatpak manifest, AppStream screenshots, and production packaging.</p>
+      </description>
+    </release>
+    <release version="1.8.0" date="2026-08-14">
+      <description>
+        <p>Settings import via D-Bus, slideshow rules auto-resume, debug log hardening, attribution layout fix, and complete downstream packaging with locales and systemd.</p>
+      </description>
+    </release>
+    <release version="1.7.1" date="2026-08-14">
+      <description>
+        <p>Plasmashell stability fixes: D-Bus file I/O, inline settings wizard, cache URL correction, and layout anchor cleanup.</p>
+      </description>
+    </release>
+    <release version="1.7.0" date="2026-08-14">
+      <description>
+        <p>Full German translation, Variety bridge apply, live MPRIS metadata updates, screenshot capture workflow, and complete downstream packaging.</p>
+      </description>
+    </release>
+    <release version="1.6.0" date="2026-08-14">
+      <description>
+        <p>MPRIS media controls, wallhaven:// preset URL handler, KRunner/plasmoid extras, auto panel accent, smart color search, slideshow rules, debug metrics, community presets, and downstream packaging stubs.</p>
+      </description>
+    </release>
+    <release version="1.5.0" date="2026-08-14">
+      <description>
+        <p>Setup wizard, settings filter, wallpaper of the day, favorites refresh, debug log, cache manager with pins, adaptive preload, WebP filter, curated presets with share URLs, KRunner plugin, D-Bus player API, and automation examples.</p>
+      </description>
+    </release>
+    <release version="1.4.0" date="2026-08-14">
+      <description>
+        <p>Tag blocklist, weekday/weekend schedules, multi-collection rotation, wallpaper history gallery, lock screen sync, slide/zoom/random transitions, parallax, panel tint metadata, Variety symlink, plasmoid v2 with countdown, D-Bus control, and global shortcut helpers.</p>
+      </description>
+    </release>
+    <release version="1.3.0" date="2026-08-14">
+      <description>
+        <p>Similar wallpapers, file type filter, search/API validation, slideshow jitter and day/night intervals, fade-through-black, attribution controls, control bus and plasmoid, sync advance, metered cache-only, KWallet, Variety metadata, and settings export to file.</p>
+      </description>
+    </release>
+    <release version="1.2.0" date="2026-08-14">
+      <description>
+        <p>Copy tags/URL, blocklist, search presets, settings import/export, offline-only mode, smarter rate-limit backoff, and cache file deletion.</p>
+      </description>
+    </release>
+    <release version="1.1.0" date="2026-08-14">
+      <description>
+        <p>Collection picker, slideshow pause, offline cache fallback, dual preload, wake/reconnect handling, and shipping polish.</p>
+      </description>
+    </release>
+    <release version="1.0.0" date="2026-08-11">
+      <description>
+        <p>Initial Plasma 6 release with search, collections, favorites, effects, and performance optimizations.</p>
+      </description>
+    </release>
+  </releases>
+  <categories>
+    <category>Qt</category>
+    <category>Utility</category>
+  </categories>
+  <keywords>
+    <keyword>wallpaper</keyword>
+    <keyword>wallhaven</keyword>
+    <keyword>plasma</keyword>
+    <keyword>slideshow</keyword>
+  </keywords>
+  <content_rating type="oars-1.1"/>
+</component>
