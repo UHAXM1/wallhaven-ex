@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=org.uhax.wallhavenex
+Exec=/usr/bin/python3 @INSTALL_DIR@/tools/wallhaven-dbus.py
+SystemdService=wallhavenex-dbus.service

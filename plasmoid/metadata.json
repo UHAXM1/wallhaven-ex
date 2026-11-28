@@ -1,14 +1,21 @@
 {
     "KPlugin": {
-        "Authors": [{ "Name": "Robert McDowell" }],
+        "Authors": [
+            {
+                "Name": "UHAX"
+            },
+            {
+                "Name": "Robert McDowell (Original Author)"
+            }
+        ],
         "Category": "Utilities",
-        "Description": "Control the Wallhaven wallpaper (next, previous, pause, reload).",
+        "Description": "Control the Wallhaven Ex wallpaper (next, previous, pause, reload).",
         "Icon": "preferences-desktop-wallpaper",
-        "Id": "org.robertsm.wallhaven.control",
+        "Id": "org.uhax.wallhavenex.control",
         "License": "GPL-2.0-or-later",
-        "Name": "Wallhaven Control",
-        "Version": "3.7.1",
-        "Website": "https://github.com/doodersrage/wallhaven-plasma-6-plugin"
+        "Name": "Wallhaven Ex Control",
+        "Version": "4.0.1",
+        "Website": "https://github.com/UHAXM1/wallhaven-ex"
     },
     "KPackageStructure": "Plasma/Applet",
     "X-Plasma-API-Minimum-Version": "6.2"

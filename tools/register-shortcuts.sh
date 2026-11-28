@@ -17,7 +17,7 @@ System Settings → Shortcuts → Custom Shortcuts → Edit → New → Command
 
 Optional D-Bus service (session bus):
   python3 tools/wallhaven-dbus.py &
-  qdbus6 org.robertsm.Wallhaven /Wallhaven org.robertsm.Wallhaven.Command next
+  qdbus6 org.uhax.wallhavenex /Wallhaven org.uhax.wallhavenex.Command next
 
 Desktop actions (no global key needed):
   Right-click desktop → Wallpaper Actions

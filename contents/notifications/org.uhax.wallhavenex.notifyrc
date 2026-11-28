@@ -1,0 +1,5 @@
+[Event/notification]
+Name=Wallhaven Ex Notification
+Comment=Wallhaven Ex wallpaper status and refresh alerts
+Icon=preferences-desktop-wallpaper
+Action=Popup

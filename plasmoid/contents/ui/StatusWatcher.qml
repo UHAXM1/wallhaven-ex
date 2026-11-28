@@ -15,9 +15,9 @@ Item {
 
     PDBus.SignalWatcher {
         busType: PDBus.BusType.Session
-        service: "org.robertsm.Wallhaven"
+        service: "org.uhax.wallhavenex"
         path: "/Wallhaven"
-        iface: "org.robertsm.Wallhaven"
+        iface: "org.uhax.wallhavenex"
 
         function dbusStatusChanged(cacheNamespace, payload) {
             watcher.statusChanged(String(cacheNamespace));
@@ -35,6 +35,6 @@ Item {
     PDBus.DBusServiceWatcher {
         id: serviceWatcher
         busType: PDBus.BusType.Session
-        watchedService: "org.robertsm.Wallhaven"
+        watchedService: "org.uhax.wallhavenex"
     }
 }

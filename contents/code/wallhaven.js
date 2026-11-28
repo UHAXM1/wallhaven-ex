@@ -933,7 +933,7 @@ function exportSettingsSnapshot(cfg, options) {
     var snapshot = {
         version: 6,
         schemaVersion: 3,
-        plugin: "org.robertsm.wallhaven",
+        plugin: "org.uhax.wallhavenex",
         exportedAt: new Date().toISOString(),
         settings: {},
     };
@@ -954,7 +954,12 @@ function exportSettingsSnapshot(cfg, options) {
 
 function importSettingsSnapshot(raw) {
     var parsed = JSON.parse(raw);
-    if (!parsed || parsed.plugin !== "org.robertsm.wallhaven" || !parsed.settings) {
+    var validPlugin = parsed && (
+        parsed.plugin === "org.uhax.wallhavenex"
+        || parsed.plugin === "org.uhax.wallhaven"
+        || parsed.plugin === "org.robertsm.wallhaven"
+    );
+    if (!validPlugin || !parsed.settings) {
         throw new Error("invalid snapshot");
     }
     return parsed.settings;
@@ -1261,7 +1266,7 @@ function searchDedupeFingerprint(cfg) {
 }
 
 function pluginVersion() {
-    return "4.0";
+    return "4.0.1";
 }
 
 function buildPresetFromConfig(name, cfg) {
@@ -2832,7 +2837,7 @@ function appendDebugLogLine(existing, line, maxLines) {
 function buildDebugBundle(cfg, extras) {
     extras = extras || {};
     return JSON.stringify({
-        plugin: "org.robertsm.wallhaven",
+        plugin: "org.uhax.wallhavenex",
         version: extras.version || "",
         exportedAt: new Date().toISOString(),
         settings: exportSettingsSnapshot(cfg, { scrubSecrets: true }),

@@ -1656,7 +1656,7 @@ WallpaperItem {
 
     function previewVarietySearch(callback) {
         if (!isDbusServiceAvailable()) {
-            engine.showStatus(i18n("Wallhaven D-Bus service is not running. Run: systemctl --user enable --now wallhaven-dbus.service"), "warn");
+            engine.showStatus(i18n("Wallhaven Ex D-Bus service is not running. Run: systemctl --user enable --now wallhavenex-dbus.service"), "warn");
             if (callback) {
                 callback("");
             }
@@ -1678,7 +1678,7 @@ WallpaperItem {
 
     function applyVarietySearch() {
         if (!isDbusServiceAvailable()) {
-            engine.showStatus(i18n("Wallhaven D-Bus service is not running. Run: systemctl --user enable --now wallhaven-dbus.service"), "warn");
+            engine.showStatus(i18n("Wallhaven Ex D-Bus service is not running. Run: systemctl --user enable --now wallhavenex-dbus.service"), "warn");
             return;
         }
         previewVarietySearch(function(search) {
@@ -2529,7 +2529,7 @@ WallpaperItem {
     Component {
         id: notificationComponent
         Notification {
-            componentName: "org.robertsm.wallhaven"
+            componentName: "org.uhax.wallhavenex"
             eventId: "notification"
             autoDelete: true
         }

@@ -63,7 +63,7 @@ PY
 send_simple() {
     local cmd="$1"
     if command -v qdbus6 >/dev/null 2>&1; then
-        if qdbus6 org.robertsm.Wallhaven /Wallhaven org.robertsm.Wallhaven.CommandInGroup \
+        if qdbus6 org.uhax.wallhavenex /Wallhaven org.uhax.wallhavenex.CommandInGroup \
             "${cmd}" "${GROUP}" 2>/dev/null; then
             echo "Sent '${cmd}' via D-Bus"
             return 0
@@ -77,7 +77,7 @@ send_with_query() {
     local cmd="$1"
     local query="$2"
     if command -v qdbus6 >/dev/null 2>&1; then
-        if qdbus6 org.robertsm.Wallhaven /Wallhaven org.robertsm.Wallhaven.CommandWithQuery \
+        if qdbus6 org.uhax.wallhavenex /Wallhaven org.uhax.wallhavenex.CommandWithQuery \
             "${cmd}" "${query}" "${GROUP}" 2>/dev/null; then
             echo "Sent ${cmd} via D-Bus"
             return 0
@@ -100,7 +100,7 @@ if [[ "${CMD}" == "search" ]]; then
         exit 1
     fi
     if command -v qdbus6 >/dev/null 2>&1; then
-        if qdbus6 org.robertsm.Wallhaven /Wallhaven org.robertsm.Wallhaven.Search "${QUERY}" "${GROUP}" 2>/dev/null; then
+        if qdbus6 org.uhax.wallhavenex /Wallhaven org.uhax.wallhavenex.Search "${QUERY}" "${GROUP}" 2>/dev/null; then
             echo "Sent search via D-Bus"
             exit 0
         fi
@@ -125,7 +125,7 @@ fi
 
 if [[ "${CMD}" == "info" ]]; then
     if command -v qdbus6 >/dev/null 2>&1; then
-        if qdbus6 org.robertsm.Wallhaven /Wallhaven org.robertsm.Wallhaven.CommandInGroup info "${GROUP}" 2>/dev/null; then
+        if qdbus6 org.uhax.wallhavenex /Wallhaven org.uhax.wallhavenex.CommandInGroup info "${GROUP}" 2>/dev/null; then
             echo "Sent 'info' via D-Bus"
             exit 0
         fi

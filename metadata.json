@@ -12,10 +12,10 @@
         "Category": "Multimedia",
         "Description": "Random and search-based wallpapers from wallhaven.cc with slideshow, filters, effects, and customizable context menu (ported by UHAX from Robert McDowell's unofficial client).",
         "Icon": "preferences-desktop-wallpaper",
-        "Id": "org.uhax.wallhaven",
+        "Id": "org.uhax.wallhavenex",
         "License": "GPL-2.0-or-later",
         "Name": "Wallhaven Ex",
-        "Version": "4.0",
+        "Version": "4.0.1",
         "Website": "https://github.com/UHAXM1/wallhaven-ex"
     },
     "Keywords": "wallhaven,wallpaper,slideshow,anime",

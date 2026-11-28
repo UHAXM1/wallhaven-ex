@@ -66,7 +66,7 @@ QtObject {
                 host.configuration.ApiKey = "";
                 host.scheduleConfigWrite();
             }
-            host.showStatus(i18n("API key saved to KWallet (folder org.robertsm.wallhaven)."), "info");
+            host.showStatus(i18n("API key saved to KWallet (folder org.uhax.wallhavenex)."), "info");
             host.publishStatus();
             if (callback)
                 callback(true);

@@ -151,18 +151,18 @@ PlasmoidItem {
             var q = String(query == null ? "" : query);
             if (cmd === "search") {
                 msg = new PDBus.dbusMessage({
-                    service: "org.robertsm.Wallhaven",
+                    service: "org.uhax.wallhavenex",
                     path: "/Wallhaven",
-                    iface: "org.robertsm.Wallhaven",
+                    iface: "org.uhax.wallhavenex",
                     member: "Search",
                     signature: dbusParenSignature("ss"),
                     arguments: dbusStringArgs([q, group]),
                 });
             } else {
                 msg = new PDBus.dbusMessage({
-                    service: "org.robertsm.Wallhaven",
+                    service: "org.uhax.wallhavenex",
                     path: "/Wallhaven",
-                    iface: "org.robertsm.Wallhaven",
+                    iface: "org.uhax.wallhavenex",
                     member: "CommandWithQuery",
                     signature: dbusParenSignature("sss"),
                     arguments: dbusStringArgs([cmd, q, group]),
@@ -170,9 +170,9 @@ PlasmoidItem {
             }
         } else {
             msg = new PDBus.dbusMessage({
-                service: "org.robertsm.Wallhaven",
+                service: "org.uhax.wallhavenex",
                 path: "/Wallhaven",
-                iface: "org.robertsm.Wallhaven",
+                iface: "org.uhax.wallhavenex",
                 member: "CommandInGroup",
                 signature: dbusParenSignature("ss"),
                 arguments: dbusStringArgs([cmd, group]),
@@ -277,9 +277,9 @@ PlasmoidItem {
 
     function loadMonitorStatuses() {
         var msg = new PDBus.dbusMessage({
-            service: "org.robertsm.Wallhaven",
+            service: "org.uhax.wallhavenex",
             path: "/Wallhaven",
-            iface: "org.robertsm.Wallhaven",
+            iface: "org.uhax.wallhavenex",
             member: "ListMonitorStatuses",
             signature: "",
             arguments: [],
@@ -304,9 +304,9 @@ PlasmoidItem {
 
     function loadStatus() {
         var msg = new PDBus.dbusMessage({
-            service: "org.robertsm.Wallhaven",
+            service: "org.uhax.wallhavenex",
             path: "/Wallhaven",
-            iface: "org.robertsm.Wallhaven",
+            iface: "org.uhax.wallhavenex",
             member: "GetStatus",
             signature: "",
             arguments: [],
@@ -323,9 +323,9 @@ PlasmoidItem {
             }
         }, function(err) {
             var fallback = new PDBus.dbusMessage({
-                service: "org.robertsm.Wallhaven",
+                service: "org.uhax.wallhavenex",
                 path: "/Wallhaven",
-                iface: "org.robertsm.Wallhaven",
+                iface: "org.uhax.wallhavenex",
                 member: "ReadTextFile",
                 signature: dbusParenSignature("s"),
                 arguments: dbusStringArgs([statusFile]),
@@ -349,9 +349,9 @@ PlasmoidItem {
     function sendHistoryCommand(id) {
         var group = root.effectiveSyncGroup();
         var msg = new PDBus.dbusMessage({
-            service: "org.robertsm.Wallhaven",
+            service: "org.uhax.wallhavenex",
             path: "/Wallhaven",
-            iface: "org.robertsm.Wallhaven",
+            iface: "org.uhax.wallhavenex",
             member: "CommandWithQuery",
             signature: dbusParenSignature("sss"),
             arguments: dbusStringArgs(["history", id, group]),
@@ -384,9 +384,9 @@ PlasmoidItem {
 
     function loadHistory() {
         var msg = new PDBus.dbusMessage({
-            service: "org.robertsm.Wallhaven",
+            service: "org.uhax.wallhavenex",
             path: "/Wallhaven",
-            iface: "org.robertsm.Wallhaven",
+            iface: "org.uhax.wallhavenex",
             member: "ReadTextFile",
             signature: dbusParenSignature("s"),
             arguments: dbusStringArgs([historyFile]),
@@ -462,9 +462,9 @@ PlasmoidItem {
 
     function openWallpaperSettings() {
         var msg = new PDBus.dbusMessage({
-            service: "org.robertsm.Wallhaven",
+            service: "org.uhax.wallhavenex",
             path: "/Wallhaven",
-            iface: "org.robertsm.Wallhaven",
+            iface: "org.uhax.wallhavenex",
             member: "RunArgv",
             signature: dbusParenSignature("s"),
             arguments: dbusStringArgs([JSON.stringify(["systemsettings", "kcm_wallpaper"])]),
@@ -1415,7 +1415,7 @@ PlasmoidItem {
         QtControls2.MenuItem {
             visible: root.dbusOffline
             text: i18n("Start D-Bus service")
-            onTriggered: Qt.openUrlExternally("https://github.com/doodersrage/wallhaven-plasma-6-plugin#quick-start")
+            onTriggered: Qt.openUrlExternally("https://github.com/UHAXM1/wallhaven-ex#installation")
         }
     }
 }

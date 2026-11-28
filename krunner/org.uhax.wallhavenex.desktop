@@ -1,0 +1,21 @@
+[Desktop Entry]
+Type=Service
+Name=Wallhaven Ex
+Name[en]=Wallhaven Ex
+Name[de]=Wallhaven Ex
+Comment=Control Wallhaven Ex wallpapers from KRunner
+Comment[en]=Control Wallhaven Ex wallpapers from KRunner
+Comment[de]=Wallhaven-Ex-Hintergründe über KRunner steuern
+Name[fr]=Wallhaven Ex
+Comment[fr]=Contrôler les fonds d'écran Wallhaven Ex depuis KRunner
+Icon=preferences-desktop-wallpaper
+X-KDE-ServiceTypes=Plasma/Runner
+X-KDE-PluginInfo-Name=org.uhax.wallhavenex
+X-KDE-PluginInfo-Version=4.0.1
+X-KDE-PluginInfo-License=GPL-2.0-or-later
+X-Plasma-API=DBus
+X-Plasma-DBusRunner-Service=org.uhax.wallhavenex
+X-Plasma-DBusRunner-Path=/runner
+X-Plasma-Runner-Unique-Results=true
+X-Plasma-Runner-Syntaxes=wh :q:,wallhaven :q:,wallhaven search :q:,wallhaven open,wallhaven block
+X-Plasma-Runner-Syntax-Descriptions=Wallhaven Ex command,Wallhaven Ex command,Search Wallhaven for :q:,Open current wallpaper,Block current wallpaper

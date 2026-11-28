@@ -17,7 +17,7 @@ Wallhaven for Plasma 6 is a **wallpaper plugin** (runs inside `plasmashell`), a 
 | Session watchers | `contents/ui/SessionMonitors.qml` | Battery, idle, music, weather (each only while enabled) |
 | Effects / overlays | `KenBurns.qml`, `StatusBanner.qml`, `AttributionBanner.qml`, `DetailsSheet.qml` | Pan/zoom values and on-desktop UI |
 | Pure logic | `contents/code/wallhaven.js` | URLs, picking, cache LRU, presets, migration, bus ingestion (`.pragma library`) |
-| Settings | `contents/ui/config.qml` | KConfig bindings (`cfg_*`), Essentials page + 6 tabs (Wallpapers, Filters, Slideshow, Desktop, Storage, Maintenance) |
+| Settings | `contents/ui/config.qml` | KConfig bindings (`cfg_*`), Essentials page + 8 tabs (Source, Filters, Slideshow & Effects, Desktop, Context Menu, Account & Cache, Maintenance, About) |
 | Config schema | `contents/config/main.xml` | All persisted keys (`ConfigSchemaVersion`) |
 | D-Bus service | `tools/wallhaven-dbus.py` | File I/O, KWallet, lock-screen sync, upscaler, change signals, MPRIS, KRunner, Variety watch |
 | Plasmoid | `plasmoid/contents/ui/main.qml` + `StatusWatcher.qml` | Thumbnail, controls, history, per-monitor picker |
@@ -48,7 +48,7 @@ KConfig keys are capitalized (`SearchText`). Qt does **not** call `Connections {
 
 ### Signals instead of polling
 
-| Signal (`org.robertsm.Wallhaven`) | Emitted when | Consumer |
+| Signal (`org.uhax.wallhavenex`) | Emitted when | Consumer |
 |---|---|---|
 | `ControlChanged(payload)` | `wallhaven-control.json` rewritten | wallpaper |
 | `SyncAdvanced(group, payload)` | `wallhaven-sync-<group>.json` rewritten | wallpaper |

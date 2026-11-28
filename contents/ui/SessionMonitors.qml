@@ -79,7 +79,7 @@ Item {
             var found = "";
             for (var i = 0; names && i < names.length; i++) {
                 var name = String(names[i]);
-                if (name.indexOf("org.mpris.MediaPlayer2.") === 0 && name !== "org.mpris.MediaPlayer2.wallhaven") {
+                if (name.indexOf("org.mpris.MediaPlayer2.") === 0 && name !== "org.mpris.MediaPlayer2.wallhavenex") {
                     found = name;
                     break;
                 }

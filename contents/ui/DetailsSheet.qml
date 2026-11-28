@@ -14,7 +14,7 @@ Window {
     property string detailsText: ""
     signal closeRequested()
 
-    title: i18n("Wallpaper details")
+    title: i18n("Wallpaper Details")
     visible: false
     flags: Qt.Dialog | Qt.WindowTitleHint | Qt.WindowCloseButtonHint
     modality: Qt.NonModal
@@ -57,7 +57,7 @@ Window {
         Kirigami.Heading {
             Layout.fillWidth: true
             level: 3
-            text: i18n("Wallpaper details")
+            text: i18n("Wallpaper Details")
         }
 
         QQC2.ScrollView {
@@ -78,6 +78,10 @@ Window {
                 selectedTextColor: Kirigami.Theme.highlightedTextColor
                 background: null
                 text: sheet.detailsText || i18n("No details yet.")
+                hoverEnabled: true
+                QQC2.ToolTip.visible: hovered
+                QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+                QQC2.ToolTip.text: i18n("Select any text and press Ctrl+C (or right-click) to copy wallpaper details.")
             }
         }
 
@@ -92,6 +96,10 @@ Window {
                 icon.name: "dialog-close"
                 text: i18n("Close")
                 onClicked: sheet.closeRequested()
+                hoverEnabled: true
+                QQC2.ToolTip.visible: hovered
+                QQC2.ToolTip.delay: Kirigami.Units.toolTipDelay
+                QQC2.ToolTip.text: i18n("Close the Wallpaper Details window (Esc).")
             }
         }
     }

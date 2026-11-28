@@ -2,14 +2,14 @@ import QtQuick
 import org.kde.plasma.workspace.dbus as PDBus
 import "../code/wallhaven.js" as Wallhaven
 
-// Every call the wallpaper makes to wallhaven-dbus.py (org.robertsm.Wallhaven).
+// Every call the wallpaper makes to wallhaven-dbus.py (org.uhax.wallhavenex).
 // plasmashell QML cannot touch files or run processes itself, so file I/O,
 // KWallet, lock-screen sync and the few allow-listed commands all go through
 // here. Replies arrive wrapped (variant/array); callbacks get plain strings.
 QtObject {
     id: helper
 
-    readonly property string service: "org.robertsm.Wallhaven"
+    readonly property string service: "org.uhax.wallhavenex"
     readonly property string objectPath: "/Wallhaven"
     readonly property bool busAvailable: typeof PDBus !== "undefined" && !!PDBus.SessionBus
 

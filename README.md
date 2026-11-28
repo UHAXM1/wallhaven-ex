@@ -1,12 +1,25 @@
-# Wallhaven Ex (v4.0)
+# Wallhaven Ex (v4.0.1)
 
 An unofficial KDE Plasma 6 wallpaper plugin for [wallhaven.cc](https://wallhaven.cc) with search, collections, favorites, local folders, slideshow controls, transitions/effects, disk caching, KWallet API key storage, lock-screen sync, and customizable desktop context menu actions.
 
 ## Attribution & Port Notice
 
-**Wallhaven Ex v4.0** is maintained and ported by **UHAX**, based on the original [Wallhaven Plasma 6 Plugin](https://github.com/doodersrage/wallhaven-plasma-6-plugin) (`v3.7.1`) created by **Robert McDowell**.
+**Wallhaven Ex v4.0.1** is maintained and ported by **UHAX**, based on the original [Wallhaven Plasma 6 Plugin](https://github.com/doodersrage/wallhaven-plasma-6-plugin) (`v3.7.1`) created by **Robert McDowell**.
 
 Licensed under **GPL-2.0-or-later**.
+
+---
+
+## What's New in Version 4.0.1
+
+- **Unified `org.uhax.wallhavenex` Identity & D-Bus Service**
+  - Updated plugin package ID (`org.uhax.wallhavenex`), session D-Bus service/interface (`org.uhax.wallhavenex`), KWallet folder (`org.uhax.wallhavenex`), systemd user unit (`wallhavenex-dbus.service`), and companion plasmoid (`org.uhax.wallhavenex.control`) for clean side-by-side isolation.
+- **New "About" Settings Tab (`config.qml`)**
+  - Added a dedicated **About** tab as the final tab under **Configure Desktop and Wallpaper → View: All settings**, displaying plugin version (`4.0.1`), package ID (`org.uhax.wallhavenex`), D-Bus helper status, author credits (**UHAX** and **Robert McDowell**), license (`GPL-2.0-or-later`), and quick links.
+- **Settings UI Organization, Renaming & Hover Tooltips (`config.qml`, `DetailsSheet.qml`)**
+  - Reordered and renamed the settings tabs logically (`Source`, `Filters`, `Slideshow & Effects`, `Desktop`, `Context Menu`, `Account & Cache`, `Maintenance`, `About`).
+  - Sorted controls into logical workflow order, grouped related action buttons, resolved duplicate button/status labels, and standardized Sentence-case naming.
+  - Added descriptive mouseover hover tooltips across all tabs, buttons, checkboxes, dropdowns, spinboxes, fields, preset/history tiles, and the **Wallpaper Details** window.
 
 ---
 
@@ -63,10 +76,10 @@ cd wallhaven-ex
 ```
 
 The script automatically:
-- Installs (or updates) the plugin into `~/.local/share/plasma/wallpapers/org.uhax.wallhaven`
+- Installs (or updates) the plugin into `~/.local/share/plasma/wallpapers/org.uhax.wallhavenex`
 - Marks `tools/wallhaven-dbus.py` as executable
-- Generates and installs `~/.config/systemd/user/wallhaven-dbus.service`
-- Reloads systemd, enables/starts `wallhaven-dbus.service`, and restarts Plasma Shell
+- Generates and installs `~/.config/systemd/user/wallhavenex-dbus.service` (and removes any legacy `wallhaven-dbus.service`)
+- Reloads systemd, enables/starts `wallhavenex-dbus.service`, and restarts Plasma Shell
 
 Optional flags:
 - `./install.sh --no-restart` — install/update without restarting Plasma Shell
@@ -80,9 +93,9 @@ Then right-click the desktop → **Configure Desktop and Wallpaper** → set **W
 
 If you prefer to install manually (or your system does not use `systemd` user services):
 
-1. Copy or place the repository folder into your local Plasma wallpapers directory as `org.uhax.wallhaven`:
+1. Copy or place the repository folder into your local Plasma wallpapers directory as `org.uhax.wallhavenex`:
    ```bash
-   git clone https://github.com/UHAXM1/wallhaven-ex.git ~/.local/share/plasma/wallpapers/org.uhax.wallhaven
+   git clone https://github.com/UHAXM1/wallhaven-ex.git ~/.local/share/plasma/wallpapers/org.uhax.wallhavenex
    ```
 2. Set up the background D-Bus service (see below).
 3. Restart Plasma Shell so it picks up the plugin and config schema:
@@ -92,29 +105,29 @@ If you prefer to install manually (or your system does not use `systemd` user se
    *(If your session does not use systemd for Plasma, run `kquitapp6 plasmashell && kstart plasmashell`.)*
 4. Right-click the desktop → **Configure Desktop and Wallpaper** → set **Wallpaper type** to **Wallhaven Ex** → click **Apply**.
 
-#### Manual Background D-Bus Service Setup (`wallhaven-dbus.service`)
+#### Manual Background D-Bus Service Setup (`wallhavenex-dbus.service`)
 
-Because Plasma QML wallpaper items cannot directly access arbitrary files, KWallet, lock-screen settings, or external tools, the plugin relies on the bundled Python session D-Bus helper (`tools/wallhaven-dbus.py`, bus name `org.robertsm.Wallhaven`).
+Because Plasma QML wallpaper items cannot directly access arbitrary files, KWallet, lock-screen settings, or external tools, the plugin relies on the bundled Python session D-Bus helper (`tools/wallhaven-dbus.py`, bus name `org.uhax.wallhavenex`).
 
 1. Make sure the helper script is executable:
    ```bash
-   chmod +x ~/.local/share/plasma/wallpapers/org.uhax.wallhaven/tools/wallhaven-dbus.py
+   chmod +x ~/.local/share/plasma/wallpapers/org.uhax.wallhavenex/tools/wallhaven-dbus.py
    ```
 2. Create the systemd user service directory if it does not already exist:
    ```bash
    mkdir -p ~/.config/systemd/user
    ```
-3. Create `~/.config/systemd/user/wallhaven-dbus.service` with the following contents:
+3. Create `~/.config/systemd/user/wallhavenex-dbus.service` with the following contents:
    ```ini
    [Unit]
-   Description=Wallhaven wallpaper D-Bus control service
+   Description=Wallhaven Ex wallpaper D-Bus control service
    After=graphical-session.target dbus.socket
    Wants=dbus.socket
 
    [Service]
    Type=dbus
-   BusName=org.robertsm.Wallhaven
-   ExecStart=/usr/bin/python3 %h/.local/share/plasma/wallpapers/org.uhax.wallhaven/tools/wallhaven-dbus.py
+   BusName=org.uhax.wallhavenex
+   ExecStart=/usr/bin/python3 %h/.local/share/plasma/wallpapers/org.uhax.wallhavenex/tools/wallhaven-dbus.py
    Restart=on-failure
    Environment=WALLHAVEN_SYNC_GROUP=default
 
@@ -124,11 +137,11 @@ Because Plasma QML wallpaper items cannot directly access arbitrary files, KWall
 4. Reload systemd, enable the service on login, and start it now:
    ```bash
    systemctl --user daemon-reload
-   systemctl --user enable --now wallhaven-dbus.service
+   systemctl --user enable --now wallhavenex-dbus.service
    ```
 5. Verify that the service is active and running:
    ```bash
-   systemctl --user status wallhaven-dbus.service
+   systemctl --user status wallhavenex-dbus.service
    ```
 
 Once running, the warning banner in **Configure Desktop and Wallpaper** will clear and features such as KWallet API key storage, disk cache management, local folder playlists, lock-screen sync, Variety integration, and multi-monitor sync will be available.

@@ -23,16 +23,16 @@ except ImportError as exc:  # pragma: no cover
     print("Requires python3-dbus and python3-gi:", exc, file=sys.stderr)
     sys.exit(1)
 
-SERVICE = "org.robertsm.Wallhaven"
-MPRIS_SERVICE = "org.mpris.MediaPlayer2.wallhaven"
+SERVICE = "org.uhax.wallhavenex"
+MPRIS_SERVICE = "org.mpris.MediaPlayer2.wallhavenex"
 OBJECT_PATH = "/Wallhaven"
 RUNNER_PATH = "/runner"
 PLAYER_PATH = "/Player"
 MPRIS_PATH = "/org/mpris/MediaPlayer2"
-INTERFACE = "org.robertsm.Wallhaven"
+INTERFACE = "org.uhax.wallhavenex"
 RUNNER_IFACE = "org.kde.krunner1"
 KRUNNER_EXACT_MATCH = 100  # KRunner::QueryMatch::CategoryRelevance::Highest
-PLAYER_IFACE = "org.robertsm.Wallhaven.Player"
+PLAYER_IFACE = "org.uhax.wallhavenex.Player"
 MPRIS_IFACE = "org.mpris.MediaPlayer2"
 MPRIS_PLAYER_IFACE = "org.mpris.MediaPlayer2.Player"
 PROPERTIES_IFACE = "org.freedesktop.DBus.Properties"
@@ -69,7 +69,7 @@ CONTROL_CMD_RE = re.compile(r"^[a-z][a-z0-9_-]{0,31}$")
 MAX_CONTROL_QUERY_CHARS = 2000
 
 KWALLET_WALLET = "kdewallet"
-KWALLET_FOLDER = "org.robertsm.wallhaven"
+KWALLET_FOLDER = "org.uhax.wallhavenex"
 KWALLET_ENTRY = "apikey"
 # Reading may wait on the wallet-unlock dialog, so allow for a slow human.
 KWALLET_TIMEOUT_SEC = 120
@@ -1121,7 +1121,7 @@ class WallhavenControl(dbus.service.Object):
 
     @dbus.service.method(INTERFACE, out_signature="s")
     def GetPluginVersion(self) -> str:
-        return "4.0"
+        return "4.0.1"
 
     @dbus.service.method(INTERFACE, out_signature="s")
     def ListMonitorStatuses(self) -> str:
@@ -1411,7 +1411,7 @@ class MprisMediaPlayer2(dbus.service.Object):
             "CanQuit": False,
             "CanRaise": False,
             "HasTrackList": False,
-            "Identity": "Wallhaven",
+            "Identity": "Wallhaven Ex",
             "SupportedUriSchemes": dbus.Array([], signature="s"),
             "SupportedMimeTypes": dbus.Array([], signature="s"),
         }
@@ -1645,7 +1645,7 @@ def main() -> int:
     WallhavenPlayer(bus, group)
     mpris = MprisMediaPlayer2(bus, group)
     # BusName releases the well-known name when the object is unreferenced.
-    # Constructing them as temporaries dropped org.robertsm.Wallhaven while
+    # Constructing them as temporaries dropped org.uhax.wallhavenex while
     # systemd still reported the unit active. Export objects first so clients
     # that race the name claim do not hit a half-ready service.
     well_known = [

@@ -1,12 +1,14 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-PLUGIN_ID="org.uhax.wallhaven"
-SERVICE_NAME="wallhaven-dbus.service"
+PLUGIN_ID="org.uhax.wallhavenex"
+SERVICE_NAME="wallhavenex-dbus.service"
+LEGACY_SERVICE_NAME="wallhaven-dbus.service"
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd -P)"
 INSTALL_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/plasma/wallpapers/$PLUGIN_ID"
 SYSTEMD_USER_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/systemd/user"
 SERVICE_FILE="$SYSTEMD_USER_DIR/$SERVICE_NAME"
+LEGACY_SERVICE_FILE="$SYSTEMD_USER_DIR/$LEGACY_SERVICE_NAME"
 
 NO_RESTART=false
 UNINSTALL=false
@@ -93,7 +95,7 @@ elif ! python3 -c "import dbus, gi" 2>/dev/null; then
     echo "  Fedora:        sudo dnf install python3-dbus python3-gobject" >&2
 fi
 
-# 2. Install/update plugin files in ~/.local/share/plasma/wallpapers/org.uhax.wallhaven
+# 2. Install/update plugin files in ~/.local/share/plasma/wallpapers/org.uhax.wallhavenex
 mkdir -p "$(dirname -- "$INSTALL_DIR")"
 RESOLVED_INSTALL=""
 if [[ -d "$INSTALL_DIR" ]]; then
@@ -127,7 +129,7 @@ fi
 
 # 3. Make D-Bus helper executable and install systemd user unit
 HELPER_SCRIPT="$INSTALL_DIR/tools/wallhaven-dbus.py"
-SERVICE_TEMPLATE="$INSTALL_DIR/tools/wallhaven-dbus.service.in"
+SERVICE_TEMPLATE="$INSTALL_DIR/tools/wallhavenex-dbus.service.in"
 
 if [[ ! -f "$HELPER_SCRIPT" ]]; then
     echo "Error: Expected helper script not found at $HELPER_SCRIPT" >&2
@@ -136,6 +138,15 @@ fi
 chmod +x "$HELPER_SCRIPT"
 
 mkdir -p "$SYSTEMD_USER_DIR"
+# Clean up legacy wallhaven-dbus.service if migrating from <= 4.0
+if command -v systemctl >/dev/null 2>&1; then
+    systemctl --user disable --now "$LEGACY_SERVICE_NAME" 2>/dev/null || true
+fi
+if [[ -f "$LEGACY_SERVICE_FILE" ]]; then
+    rm -f "$LEGACY_SERVICE_FILE"
+    echo "Removed legacy systemd user service: $LEGACY_SERVICE_FILE"
+fi
+
 shopt -u patsub_replacement 2>/dev/null || true
 if [[ -f "$SERVICE_TEMPLATE" ]]; then
     service_content="$(tr -d '\r' < "$SERVICE_TEMPLATE")"
@@ -145,13 +156,13 @@ if [[ -f "$SERVICE_TEMPLATE" ]]; then
 else
     cat > "$SERVICE_FILE" <<EOF
 [Unit]
-Description=Wallhaven wallpaper D-Bus control service
+Description=Wallhaven Ex wallpaper D-Bus control service
 After=graphical-session.target dbus.socket
 Wants=dbus.socket
 
 [Service]
 Type=dbus
-BusName=org.robertsm.Wallhaven
+BusName=org.uhax.wallhavenex
 ExecStart=/usr/bin/python3 "$HELPER_SCRIPT"
 Restart=on-failure
 Environment=WALLHAVEN_SYNC_GROUP=default

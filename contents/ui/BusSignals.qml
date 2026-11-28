@@ -20,9 +20,9 @@ Item {
 
     PDBus.SignalWatcher {
         busType: PDBus.BusType.Session
-        service: "org.robertsm.Wallhaven"
+        service: "org.uhax.wallhavenex"
         path: "/Wallhaven"
-        iface: "org.robertsm.Wallhaven"
+        iface: "org.uhax.wallhavenex"
 
         function dbusControlChanged(payload) {
             signals.controlChanged(Wallhaven.dbusReplyAsString(payload));
@@ -41,7 +41,7 @@ Item {
     PDBus.DBusServiceWatcher {
         id: serviceWatcher
         busType: PDBus.BusType.Session
-        watchedService: "org.robertsm.Wallhaven"
+        watchedService: "org.uhax.wallhavenex"
     }
 
     // kscreenlocker exports the interface on both paths and may emit on either
